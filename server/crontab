@@ -1,0 +1,4 @@
+# Dedup: every hour at :00
+0 * * * * . /etc/environment.chatexport; /opt/chat-export/dedup-archive.sh >> /var/log/chat-export-dedup.log 2>&1
+# Sync to GitHub: every hour at :15
+15 * * * * . /etc/environment.chatexport; /opt/chat-export/sync-to-github.sh >> /var/log/chat-export-sync.log 2>&1

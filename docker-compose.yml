@@ -1,0 +1,20 @@
+services:
+  chat-export:
+    build: .
+    image: localhost/chat-export-webdav-chat-export:latest
+    container_name: chat-export-webdav
+    restart: unless-stopped
+    ports:
+      - "8880:80"
+    volumes:
+      - /root/docker-app/chat-export-webdav/data:/data:Z
+    environment:
+      # WebDAV credentials
+      WEBDAV_USER: chatexport
+      WEBDAV_PASS: ${WEBDAV_PASS:-changeme}
+      # GitHub sync config
+      GITHUB_USER: ${GITHUB_USER}
+      GITHUB_TOKEN: ${GITHUB_TOKEN}
+      CHAT_EXPORT_GITHUB_USER: ${GITHUB_USER}
+      CHAT_EXPORT_GITHUB_TOKEN: ${GITHUB_TOKEN}
+      CHAT_EXPORT_GITHUB_REPO: ${GITHUB_REPO}
